@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#efefea" />
+    <meta name="description" content="Кастомный калькулятор в стиле Nothing" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <title>Калькулятор</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="calculator" aria-label="Калькулятор">
+      <header class="topbar">
+        <button class="icon-button history-button" type="button" aria-label="История вычислений">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5M12 7v5l3.5 2" />
+          </svg>
+        </button>
+        <button class="icon-button menu-button" type="button" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </header>
+
+      <section class="display" aria-live="polite">
+        <div id="expression" class="expression"></div>
+        <div id="result" class="result">0</div>
+      </section>
+
+      <section class="keypad" aria-label="Клавиатура калькулятора">
+        <button class="key key-muted" data-action="clear" type="button">AC</button>
+        <button class="key key-muted" data-action="sign" type="button">±</button>
+        <button class="key key-muted" data-action="percent" type="button">%</button>
+        <button class="key key-red" data-action="divide" type="button" aria-label="Разделить">÷</button>
+
+        <button class="key" data-value="7" type="button">7</button>
+        <button class="key" data-value="8" type="button">8</button>
+        <button class="key" data-value="9" type="button">9</button>
+        <button class="key key-red" data-action="multiply" type="button" aria-label="Умножить">×</button>
+
+        <button class="key" data-value="4" type="button">4</button>
+        <button class="key" data-value="5" type="button">5</button>
+        <button class="key" data-value="6" type="button">6</button>
+        <button class="key key-red" data-action="subtract" type="button" aria-label="Вычесть">−</button>
+
+        <button class="key" data-value="1" type="button">1</button>
+        <button class="key" data-value="2" type="button">2</button>
+        <button class="key" data-value="3" type="button">3</button>
+        <button class="key key-red" data-action="add" type="button" aria-label="Сложить">+</button>
+
+        <button class="key" data-action="backspace" type="button" aria-label="Удалить">
+          <svg viewBox="0 0 28 20" aria-hidden="true">
+            <path d="M10 2h16v16H10L2 10l8-8Z" />
+            <path d="m14 7 7 6m0-6-7 6" />
+          </svg>
+        </button>
+        <button class="key" data-value="0" type="button">0</button>
+        <button class="key" data-value="." type="button">.</button>
+        <button class="key key-red" data-action="equals" type="button" aria-label="Равно">=</button>
+      </section>
+    </main>
+
+    <aside id="history-panel" class="history-panel" aria-hidden="true">
+      <div class="history-header">
+        <h2>История</h2>
+        <button id="close-history" class="icon-button" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+      <button id="clear-history" class="clear-history" type="button">Очистить историю</button>
+    </aside>
+    <button id="history-scrim" class="history-scrim" type="button" aria-label="Закрыть историю"></button>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#efefea"/>
+  <g fill="none" stroke="#171717" stroke-width="18">
+    <circle cx="256" cy="256" r="178"/>
+  </g>
+  <g fill="#171717" font-family="Courier New, monospace" font-size="118" text-anchor="middle">
+    <text x="256" y="292">=</text>
+  </g>
+</svg>
